@@ -1,0 +1,182 @@
+[
+    {
+        "alphas": [
+            "(Momentum_3 - rolling_mean(Momentum_3, 20)) / rolling_std(Momentum_3, 20)",
+            "(RSI_14 - 50) / 50",
+            "(MACD - MACD_Signal - rolling_mean(MACD - MACD_Signal, 20)) / rolling_std(MACD - MACD_Signal, 20)",
+            "2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower) - 0.5)",
+            "(Volume - rolling_mean(Volume, 20)) / rolling_std(Volume, 20)",
+            "((Close - SMA_20) / SMA_20 - rolling_mean((Close - SMA_20) / SMA_20, 20)) / rolling_std((Close - SMA_20) / SMA_20, 20)",
+            "((High - Low) / Close - rolling_mean((High - Low) / Close, 20)) / rolling_std((High - Low) / Close, 20)",
+            "(OBV - rolling_mean(OBV, 20)) / rolling_std(OBV, 20)",
+            "((Open - lag(Close, 1)) / lag(Close, 1) - rolling_mean((Open - lag(Close, 1)) / lag(Close, 1), 20)) / rolling_std((Open - lag(Close, 1)) / lag(Close, 1), 20)",
+            "((Close - Open) * Volume / rolling_mean(Volume, 20) - rolling_mean((Close - Open) * Volume / rolling_mean(Volume, 20), 20)) / rolling_std((Close - Open) * Volume / rolling_mean(Volume, 20), 20)"
+        ],
+        "thoughts": "These alphas leverage momentum, mean reversion, and volume anomalies for short-term prediction, assuming markets exhibit temporary inefficiencies. Refinements could include adding sector neutralization, adapting windows to volatility regimes, and incorporating liquidity filters."
+    },
+    {
+        "alphas": [
+            "ts_zscore(Momentum_3 - Momentum_10, 20)",
+            "ts_zscore(RSI_14, 20)",
+            "ts_zscore(MACD - MACD_Signal, 20)",
+            "2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower) - 0.5)",
+            "ts_zscore(Volume, 20)",
+            "ts_zscore((Close - SMA_5) / SMA_5, 20)",
+            "ts_zscore((High - Low) / Close, 20)",
+            "ts_zscore(OBV - lag(OBV, 1), 20)",
+            "ts_zscore((Open - lag(Close, 1)) / lag(Close, 1), 20)",
+            "ts_zscore((Close - Open) / Open * Volume / rolling_mean(Volume, 20), 20)"
+        ],
+        "thoughts": "Refined alphas enhance adaptability via z-score normalization and diversify across momentum, mean reversion, volume, and volatility factors, assuming short-term market inefficiencies. Next batch could add volatility-regime adjusted windows, sector neutralization, and non-linear signal combinations."
+    },
+    {
+        "alphas": [
+            "ts_zscore(Momentum_3 - Momentum_10, 15)",
+            "ts_zscore(RSI_14 - 50, 20)",
+            "ts_zscore(MACD - MACD_Signal, 15)",
+            "ts_zscore(2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower) - 0.5), 20)",
+            "ts_zscore(Volume / rolling_mean(Volume, 10), 20)",
+            "ts_zscore((Close - EMA_10) / EMA_10, 20)",
+            "ts_zscore((High - Low) / Close, 15)",
+            "ts_zscore(OBV - lag(OBV, 5), 20)",
+            "ts_zscore((Open - lag(Close, 1)) / lag(Close, 1) * Volume / rolling_mean(Volume, 20), 20)",
+            "ts_zscore((Close - Open) / Open * Volume / rolling_mean(Volume, 10), 15)"
+        ],
+        "thoughts": "Evolved alphas adjust windows for faster signal response and incorporate volume-weighting to capture short-term inefficiencies. Assumes stable volatility regimes and price mean reversion over 1-5 days. Next refinements: add volatility-scaled z-scores, introduce non-linear signal combinations, and integrate regime detection for adaptive windows."
+    },
+    {
+        "alphas": [
+            "ts_zscore(Momentum_3 - Momentum_10, 10)",
+            "ts_zscore((RSI_14 - 50) * (Volume / rolling_mean(Volume, 10)), 15)",
+            "ts_zscore(MACD - MACD_Signal, 10)",
+            "ts_zscore(2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower) - 0.5), 15)",
+            "ts_zscore(Volume / rolling_mean(Volume, 5), 10)",
+            "ts_zscore((Close - SMA_5) / SMA_5, 10)",
+            "ts_zscore((High - Low) / Close, 10)",
+            "ts_zscore(OBV - lag(OBV, 3), 15)",
+            "ts_zscore((Open - lag(Close, 1)) / lag(Close, 1) * Volume / rolling_mean(Volume, 10) * ((High - Low) / Close), 15)",
+            "ts_zscore((Close - Open) / Open * Volume / rolling_mean(Volume, 5), 10)"
+        ],
+        "thoughts": "Refined alphas use shorter windows and volume-weighting for faster signal response in short-term directional moves, assuming mean-reversion and momentum patterns persist over 1-5 days. Next refinements: add volatility-regime detection using ATR, incorporate non-linear combinations of signals, and explore sector-relative factors for diversification."
+    },
+    {
+        "alphas": [
+            "ts_zscore(Momentum_3 - Momentum_10, 5)",
+            "ts_zscore((RSI_14 - 50) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((MACD - MACD_Signal) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((Close - BB_Lower) / (BB_Upper - BB_Lower), 10)",
+            "ts_zscore(Volume / rolling_mean(Volume, 3), 5)",
+            "ts_zscore((Close - EMA_10) / EMA_10, 10)",
+            "ts_zscore((High - Low) / Close, 5)",
+            "ts_zscore(OBV - lag(OBV, 5), 10)",
+            "ts_zscore((Open - lag(Close, 1)) / lag(Close, 1) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((Close - Open) / Open * (Volume / rolling_mean(Volume, 3)), 5)"
+        ],
+        "thoughts": "Refined alphas use shorter windows and volume integration for faster signal response in 1-5 day moves, assuming persistent momentum and mean-reversion patterns. Next batch: add volatility-regime detection using ATR, test non-linear combinations of existing signals, and explore sector-relative factors if data allows."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((RSI_14 - 50) * (Volume / rolling_mean(Volume, 10)), 10)",
+            "ts_zscore((MACD - MACD_Signal) * (Volume / rolling_mean(Volume, 3)), 10)",
+            "ts_zscore((Close - SMA_20) / (BB_Upper - BB_Lower), 10)",
+            "ts_zscore((Volume / rolling_mean(Volume, 5)) * ((Close - EMA_10) / EMA_10), 10)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 10), 5)",
+            "ts_zscore(OBV - lag(OBV, 3), 5)",
+            "ts_zscore(((Open - lag(Close, 1)) / lag(Close, 1)) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore(((Close - Open) / Open) * (Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore((Close - Open) / (High - Low), 5)"
+        ],
+        "thoughts": "Refined alphas combine volume confirmation with technical signals and adjust windows for faster short-term response, assuming persistent momentum and mean-reversion patterns. For next batch, explore non-linear transformations (e.g., sigmoid), add volatility-regime detection using ATR, and test cross-sectional normalization if sector data is available."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) * log(1 + Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore((RSI_14 - 50) * abs(RSI_14 - 50) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((MACD - MACD_Signal) / (0.01 + BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((Close - EMA_10) / (BB_Upper - BB_Lower), 5)",
+            "ts_zscore((Volume / rolling_mean(Volume, 3)) * ((Close - lag(Close, 1)) / lag(Close, 1)), 5)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 5), 3)",
+            "ts_zscore((OBV - lag(OBV, 5)) / rolling_mean(Volume, 5), 5)",
+            "ts_zscore(((Close - lag(Close, 1)) / lag(Close, 1)) * (Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore((Close - SMA_5) / (High - Low) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((MACD - lag(MACD, 1)) * (Volume / rolling_mean(Volume, 3)), 5)"
+        ],
+        "thoughts": "Refined alphas shorten windows for faster short-term response, add non-linearities (e.g., log, squared terms) to emphasize extremes, and incorporate volume normalization for confirmation. Assumes persistent momentum and mean-reversion patterns in stable volatility regimes. For next batch, explore volatility-regime adaptive windows, add sector-relative signals if data available, and test decay factors for older data."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((RSI_14 - 50) * (RSI_14 - 50) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((MACD - MACD_Signal) / (0.01 + BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((Close - EMA_10) / (BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(log(1 + Volume / rolling_mean(Volume, 3)) * ((Close - lag(Close, 1)) / lag(Close, 1)), 5)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 3), 3)",
+            "ts_zscore((OBV - lag(OBV, 3)) / rolling_mean(Volume, 3) * ((Close - lag(Close, 1)) / lag(Close, 1)), 5)",
+            "ts_zscore(((Close - lag(Close, 1)) / lag(Close, 1)) * (Volume / rolling_mean(Volume, 5)) * (RSI_14 - 50), 5)",
+            "ts_zscore((Close - SMA_5) / (High - Low) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((MACD - lag(MACD, 1)) * (Volume / rolling_mean(Volume, 5)) * (MACD - MACD_Signal), 5)"
+        ],
+        "thoughts": "Refined alphas focus on short-term signals with volume confirmation and squared non-linearities to capture extremes, assuming stable volatility and momentum persistence. Next: Incorporate rolling volatility regimes, add sector-relative signals if data permits, and test exponential decay for older data."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) / (rolling_mean(High - Low, 5) + 0.01), 5)",
+            "ts_zscore((Close - SMA_5) / (BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((RSI_14 - 50) * (RSI_14 - 50) * log(1 + Volume / rolling_mean(Volume, 5)), 10)",
+            "ts_zscore((MACD - lag(MACD, 1)) / (0.01 + BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(((Close - lag(Close, 1)) / lag(Close, 1)) / (rolling_mean(High - Low, 5) / rolling_mean(Close, 5) + 0.01) * log(1 + Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore((OBV - lag(OBV, 5)) / rolling_mean(Volume, 5) * (RSI_14 - 50), 5)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 10) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(Momentum_3 * log(1 + Volume / rolling_mean(Volume, 5)) * (MACD - MACD_Signal), 5)",
+            "ts_zscore(-1 * (Close - SMA_5) / (High - Low) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((Close - SMA_20) / (BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 5)"
+        ],
+        "thoughts": "Refined alphas incorporate rolling volatility regimes using range and Bollinger Band width, add exponential decay via EMA where available, and combine momentum, volume, and mean reversion for diversity. Assumptions: short-term signals persist with volume confirmation and stable volatility. Next refinements: add sector-relative signals if data permits, test different decay factors, and incorporate intraday volatility metrics."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) / (BB_Upper - BB_Lower + 0.01) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((Close - EMA_10) / (BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((RSI_14 - 50) * (RSI_14 - lag(RSI_14, 1)) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((MACD - MACD_Signal) / (BB_Upper - BB_Lower + 0.01) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(((Close - lag(Close, 1)) / lag(Close, 1)) / (rolling_mean(High - Low, 5) / EMA_10 + 0.01) * log(1 + Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore((OBV - lag(OBV, 3)) / rolling_mean(Volume, 5) * (RSI_14 - 50), 5)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 5) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(Momentum_10 * log(1 + Volume / rolling_mean(Volume, 5)) * (MACD - MACD_Signal), 5)",
+            "ts_zscore(-1 * (Close - EMA_10) / (High - Low + 0.01) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((Close - SMA_20) / (BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 10)), 5)"
+        ],
+        "thoughts": "Refined alphas use EMA for quicker responses, blend momentum and mean reversion with volume confirmation, and adjust volatility windows for current regimes. Assumptions: short-term trends and volatility patterns persist. Next refinements: incorporate rolling correlations between price and volume, test asymmetric signals for up/down moves, add exponential decay to older data points."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) / (rolling_mean(High - Low, 5) + 0.01) * log(1 + Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore(-1 * (Close - EMA_10) / (BB_Upper - BB_Lower) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((RSI_14 - 50) * (RSI_14 - lag(RSI_14, 1)) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((MACD - MACD_Signal) / (rolling_mean(High - Low, 5) + 0.01) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(((Close - lag(Close, 1)) / lag(Close, 1)) / (rolling_mean(High - Low, 5) / EMA_10 + 0.01) * log(1 + Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore((OBV - lag(OBV, 3)) / rolling_mean(Volume, 5) * (RSI_14 - 50), 5)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 5) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore(Momentum_10 * (MACD - MACD_Signal) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((SMA_5 - SMA_20) / (BB_Upper - BB_Lower) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((Close - EMA_10) * (Volume / rolling_mean(Volume, 10)) / (High - Low + 0.01), 5)"
+        ],
+        "thoughts": "Refined alphas focus on shorter windows for quicker response, use EMA for trend signals, and normalize volatility with average range instead of BB width. Assumptions: short-term momentum and mean reversion persist with volume confirmation. Next refinements: add exponential decay to older data, test asymmetric signals for up/down moves, and incorporate rolling price-volume correlations if feasible."
+    },
+    {
+        "alphas": [
+            "ts_zscore((Momentum_3 - Momentum_10) / (rolling_mean(High - Low, 3) + 0.01) * log(1 + Volume / rolling_mean(Volume, 3)), 5)",
+            "ts_zscore(-1 * (Close - EMA_10) / (rolling_std(Close, 5) + 0.01) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((RSI_14 - 50) * (RSI_14 - lag(RSI_14, 1)) * (Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((MACD - MACD_Signal) * (Volume / rolling_mean(Volume, 5)) / (rolling_mean(High - Low, 5) + 0.01), 5)",
+            "ts_zscore(((Close - lag(Close, 1)) / lag(Close, 1)) * (Volume / rolling_mean(Volume, 3)) / (rolling_mean(High - Low, 3) / EMA_10 + 0.01), 5)",
+            "ts_zscore((OBV - lag(OBV, 5)) / rolling_mean(Volume, 10) * (RSI_14 - 50), 5)",
+            "ts_zscore((High - Low) / rolling_mean(High - Low, 5) * (Volume / rolling_mean(Volume, 5)) * (Close - lag(Close, 1)), 5)",
+            "ts_zscore(Momentum_10 * (MACD - MACD_Signal) * (Volume / rolling_mean(Volume, 10)), 5)",
+            "ts_zscore((SMA_5 - SMA_20) / (rolling_std(Close, 10) + 0.01) * log(1 + Volume / rolling_mean(Volume, 5)), 5)",
+            "ts_zscore((Close - EMA_10) * (Volume / rolling_mean(Volume, 5)) / (High - Low + 0.01), 5)"
+        ],
+        "thoughts": "Refined alphas focus on short-term momentum and mean reversion with volume confirmation, using volatility normalization via range or standard deviation. Assumptions: stable volatility regimes and persistent volume-price relationships. Next refinements: incorporate exponential decay in rolling calculations, test asymmetric signals for bullish/bearish markets, and add rolling correlations between price changes and volume."
+    }
+]

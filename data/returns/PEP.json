@@ -1,0 +1,182 @@
+[
+    {
+        "alphas": [
+            "Momentum_10 / Close",
+            "(RSI_14 - 50) / 50",
+            "MACD - MACD_Signal",
+            "2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower)) - 1",
+            "(Close - SMA_20) / SMA_20",
+            "(SMA_5 - SMA_20) / SMA_20",
+            "Momentum_3 / Close",
+            "OBV - lag(OBV, 1)",
+            "(High - Low) / Close",
+            "Momentum_3 - Momentum_10"
+        ],
+        "thoughts": "Rationale: These alphas capture diverse factors\u2014momentum (1,7,10), mean reversion (2,5), volatility (4,9), and volume confirmation (8)\u2014using simple, non-leaky expressions. Assumptions: Signals are effective in regimes with persistent trends or mean reversion, and indicators are calculated without lookahead. Refinements: Add sector neutralization, use rolling z-scores for normalization, and combine signals with machine learning for robustness."
+    },
+    {
+        "alphas": [
+            "Momentum_10 / (BB_Upper - BB_Lower)",
+            "(RSI_14 - 50) / 50",
+            "MACD - MACD_Signal",
+            "2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower)) - 1",
+            "(Close - SMA_20) / (BB_Upper - BB_Lower)",
+            "(SMA_5 - SMA_20) / (BB_Upper - BB_Lower)",
+            "Momentum_3 / (High - Low)",
+            "(OBV - lag(OBV, 1)) / Volume",
+            "(High - Low) / Close",
+            "(Momentum_3 - Momentum_10) / Close"
+        ],
+        "thoughts": "Rationale: Enhanced alphas volatility-normalize momentum and mean reversion signals for robustness, blend diverse factors (trend, oscillation, volume), and improve scaling. Assumptions: Signals perform well in regimes with volatility persistence and short-term trends. Refinements: Implement rolling z-score normalization over 60-day windows, add exponential decay to older data, and test alpha combinations via simple weighted sums."
+    },
+    {
+        "alphas": [
+            "(Close - EMA_10) / (BB_Upper - BB_Lower)",
+            "(RSI_14 - 50) / 50",
+            "MACD - MACD_Signal",
+            "2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower)) - 1",
+            "(Close - SMA_20) / (BB_Upper - BB_Lower)",
+            "(SMA_5 - SMA_20) / (BB_Upper - BB_Lower)",
+            "Momentum_3 / (High - Low)",
+            "(OBV - lag(OBV, 1)) / Volume",
+            "(Close - Open) / (High - Low)",
+            "(Momentum_3 - Momentum_10) / (BB_Upper - BB_Lower)"
+        ],
+        "thoughts": "Refined alphas volatility-normalize trends and oscillations using Bollinger Bands and incorporate EMA for responsiveness, assuming effectiveness in moderate volatility regimes. For next batch, add rolling z-score normalization over 60 days, test regime-aware weighting, and explore volume-price divergence signals."
+    },
+    {
+        "alphas": [
+            "(EMA_10 - SMA_20) / (BB_Upper - BB_Lower)",
+            "(RSI_14 - 50) * (MACD - MACD_Signal) / 100",
+            "2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower)) - 1",
+            "(Momentum_3 - Momentum_10) / (High - Low)",
+            "(OBV - lag(OBV, 1)) / Volume",
+            "(Close - Open) / (High - Low)",
+            "(SMA_5 - SMA_20) / (BB_Upper - BB_Lower)",
+            "Momentum_3 / (BB_Upper - BB_Lower)",
+            "(MACD - MACD_Signal) / (High - Low)",
+            "(Close - SMA_20) * Momentum_3 / (BB_Upper - BB_Lower)"
+        ],
+        "thoughts": "Evolved alphas combine multiple indicators (trend, momentum, volume) with volatility normalization for better signal diversity and robustness, assuming effective in moderate volatility regimes. Next batch: add rolling z-score normalization over 60 days, test regime-aware weighting using VIX or sector data, and explore price-volume divergence with smoother OBV transforms."
+    },
+    {
+        "alphas": [
+            "ts_zscore(EMA_10 - SMA_20, 60)",
+            "(RSI_14 - 50) * (MACD - MACD_Signal) / (BB_Upper - BB_Lower)",
+            "(2 * ((Close - BB_Lower) / (BB_Upper - BB_Lower)) - 1) * ts_zscore(Momentum_3, 60)",
+            "ts_zscore(Momentum_3 - Momentum_10, 60) / (BB_Upper - BB_Lower)",
+            "ts_zscore( (OBV - ts_lag(OBV, 1)) / Volume , 60 )",
+            "(Close - Open) / (High - Low) * ts_zscore(EMA_10 - SMA_20, 60)",
+            "ts_zscore(SMA_5 - SMA_20, 60)",
+            "Momentum_3 / ts_mean(High - Low, 20)",
+            "ts_zscore(MACD - MACD_Signal, 60) / ts_mean(High - Low, 60)",
+            "ts_zscore(Close - SMA_20, 60) * ts_zscore(Momentum_3, 60)"
+        ],
+        "thoughts": "Evolved alphas apply rolling z-score normalization over 60 days to enhance robustness across volatility regimes, combining trend, momentum, and volume factors for short-term predictions. Key assumptions include stationarity over 60-day windows and effective volatility capture via Bollinger Bands or range. Next refinements: incorporate dynamic window sizes based on volatility clustering, add sector-relative signals if data available, and test OBV smoothing with exponential moving averages."
+    },
+    {
+        "alphas": [
+            "ts_zscore(EMA_10 - SMA_20, 60)",
+            "ts_zscore(RSI_14 - 50, 60) * ts_zscore(MACD - MACD_Signal, 60)",
+            "ts_zscore((Close - BB_Lower) / (BB_Upper - BB_Lower), 60)",
+            "ts_zscore(Momentum_3 - Momentum_10, 60) / ts_mean(BB_Upper - BB_Lower, 60)",
+            "ts_zscore((OBV - ts_lag(OBV, 5)) / ts_mean(Volume, 5), 60)",
+            "ts_zscore((Close - Open) / (High - Low), 60) * ts_zscore(Volume, 60)",
+            "ts_zscore(SMA_5 - SMA_20, 30)",
+            "Momentum_3 / ts_mean(High - Low, 20)",
+            "ts_zscore(MACD - MACD_Signal, 60) / ts_mean(High - Low, 60)",
+            "(ts_zscore(Close - SMA_20, 60) + ts_zscore(Momentum_3, 60)) / 2"
+        ],
+        "thoughts": "Refined alphas use smoother OBV, combined z-scores, and shorter windows to enhance responsiveness and normalization for short-term PEP moves, assuming technical indicators hold predictive power over 1-5 days within 60-day regimes. Next: test volatility-adjusted z-score windows, add exponential decay to prior data, and explore volume-price interaction terms."
+    },
+    {
+        "alphas": [
+            "ts_zscore(EMA_10 - SMA_20, 30) / ts_std(Close, 30)",
+            "(ts_zscore(RSI_14 - 50, 30) + ts_zscore(MACD - MACD_Signal, 30)) / 2 * ts_zscore(Volume, 30)",
+            "ts_zscore((Close - BB_Lower) / (BB_Upper - BB_Lower), 20)",
+            "ts_zscore(Momentum_3 - Momentum_10, 30) / ts_mean(High - Low, 30)",
+            "ts_zscore(OBV - ts_ema(OBV, 5), 30) / ts_std(Volume, 30)",
+            "ts_zscore((Close - Open) / (High - Low), 20) * ts_zscore(Volume / ts_mean(Volume, 20), 20)",
+            "ts_zscore(SMA_5 - SMA_20, 20) * ts_zscore(Momentum_3, 20)",
+            "ts_zscore(Momentum_3, 30) / ts_mean(High - Low, 30)",
+            "ts_zscore(MACD - MACD_Signal, 30) / ts_std(Close, 30)",
+            "(ts_zscore(Close - EMA_10, 30) + ts_zscore(Momentum_3, 30)) / 2 * ts_zscore(Volume, 30)"
+        ],
+        "thoughts": "Refined alphas use shorter windows (20-30 days) and volatility normalization for improved responsiveness to short-term PEP moves, assuming technical indicators hold predictive power in current regimes. Next: add exponential decay to z-scores, incorporate mean reversion signals, and test against volatility regimes (e.g., using ATR)."
+    },
+    {
+        "alphas": [
+            "ts_zscore(EMA_10 - SMA_20, 20) / ts_std(Close, 20)",
+            "(ts_zscore(RSI_14 - 50, 20) + ts_zscore(MACD - MACD_Signal, 20)) / 2 * ts_zscore(Volume, 20)",
+            "ts_zscore((Close - BB_Lower) / (BB_Upper - BB_Lower), 15)",
+            "ts_zscore(Momentum_3 - Momentum_10, 20) / ts_mean(High - Low, 20)",
+            "ts_zscore(OBV - ts_ema(OBV, 5), 20) / ts_std(Volume, 20)",
+            "ts_zscore((Close - Open) / (High - Low), 15) * ts_zscore(Volume / ts_mean(Volume, 15), 15)",
+            "ts_zscore(SMA_5 - SMA_20, 15) * ts_zscore(Momentum_3, 15)",
+            "ts_zscore(Momentum_3, 20) / ts_std(Close, 20)",
+            "ts_zscore(MACD - MACD_Signal, 20) / ts_mean(High - Low, 20)",
+            "(ts_zscore(Close - EMA_10, 20) + ts_zscore(Momentum_3, 20)) / 2 * ts_zscore(Volume, 20)"
+        ],
+        "thoughts": "Refined alphas use shorter windows (15-20 days) for improved responsiveness to PEP's short-term moves, assuming current regimes favor mean reversion and momentum signals with volatility normalization. Next refinements: 1) Add exponential decay to z-score calculations, 2) Incorporate volatility regime filters using ATR, 3) Test sector-relative signals if data allows."
+    },
+    {
+        "alphas": [
+            "ts_zscore(EMA_10 - SMA_20, 15) * ts_zscore(Volume, 15)",
+            "(ts_zscore(RSI_14 - 50, 15) + ts_zscore(MACD - MACD_Signal, 15)) / 2 * ts_zscore(Volume, 15)",
+            "ts_zscore((Close - BB_Lower) / (BB_Upper - BB_Lower), 10)",
+            "ts_zscore(Momentum_3 - Momentum_10, 15) / ts_mean(High - Low, 15)",
+            "ts_zscore(OBV - ts_ema(OBV, 3), 15) / ts_std(Volume, 15)",
+            "ts_zscore((Close - Open) / (High - Low), 10) * ts_zscore(Volume / ts_mean(Volume, 10), 10)",
+            "ts_zscore(SMA_5 - SMA_20, 10) * ts_zscore(Momentum_3, 10)",
+            "ts_zscore(Momentum_3, 15) / ts_mean(High - Low, 15)",
+            "ts_zscore(MACD - MACD_Signal, 15) / ts_std(Close, 15)",
+            "(ts_zscore(Close - EMA_10, 15) + ts_zscore(Momentum_3, 15)) / 2 * ts_zscore(Volume, 15)"
+        ],
+        "thoughts": "Refined alphas use shorter windows (10-15 days) for improved responsiveness to PEP's short-term moves, assuming current regimes favor mean reversion and momentum signals with volume confirmation. Next refinements: 1) Add exponential decay to z-score calculations for faster adaptation, 2) Incorporate volatility regime filters using ATR, 3) Test sector-relative signals if sector data becomes available."
+    },
+    {
+        "alphas": [
+            "ts_zscore(EMA_10 - SMA_20, 10) * ts_zscore(Volume, 10)",
+            "(ts_zscore(RSI_14 - 50, 10) + ts_zscore(MACD - MACD_Signal, 10)) / 2 * ts_zscore(Volume, 10)",
+            "ts_zscore((Close - BB_Lower) / (BB_Upper - BB_Lower) - 0.5, 10)",
+            "ts_zscore(Momentum_3 - Momentum_10, 10) / ts_mean(High - Low, 10)",
+            "ts_zscore(OBV - ts_ema(OBV, 5), 10) / ts_std(Volume, 10)",
+            "ts_zscore((Close - Open) / (High - Low), 5) * ts_zscore(Volume / ts_mean(Volume, 5), 5)",
+            "ts_zscore(SMA_5 / SMA_20 - 1, 10)",
+            "ts_zscore(Momentum_3, 10) / ts_std(Close, 10)",
+            "ts_zscore(MACD - MACD_Signal, 10) * ts_zscore(RSI_14 - 50, 10)",
+            "(ts_zscore(Close - EMA_10, 10) + ts_zscore(Momentum_3, 10)) / 2 * ts_zscore(Volume, 10)"
+        ],
+        "thoughts": "Refined alphas use shorter windows (5-10 days) for faster adaptation to PEP's short-term moves, assuming mean reversion and momentum dominate in current volatile regimes. Next batch: 1) Add exponential decay to z-scores for smoother signals, 2) Incorporate volatility-regime filters using ATR from High-Low, 3) Test sector-relative signals if sector data becomes available."
+    },
+    {
+        "alphas": [
+            "ts_zscore(Close - EMA_10, 5) * ts_zscore(Volume, 5)",
+            "ts_zscore(Momentum_3, 5) * ts_zscore(Volume, 5) / ts_std(Close, 5)",
+            "ts_zscore(RSI_14 - 50, 5) * ts_zscore(MACD - MACD_Signal, 5)",
+            "ts_zscore(BB_Upper - BB_Lower, 10) / ts_mean(High - Low, 10)",
+            "ts_zscore(OBV - ts_ema(OBV, 5), 5) / ts_std(Volume, 5)",
+            "ts_zscore((Close - Open) / (High - Low), 5) * ts_zscore(Volume / ts_mean(Volume, 5), 5)",
+            "ts_zscore(SMA_5 / SMA_20 - 1, 5) * ts_zscore(Volume, 5)",
+            "ts_zscore(MACD - MACD_Signal, 5) / ts_std(Close, 5)",
+            "ts_zscore(Close - ts_ema(Close, 5), 5) * ts_zscore(Volume - ts_ema(Volume, 5), 5)",
+            "(ts_zscore(Momentum_3, 5) + ts_zscore(RSI_14 - 50, 5)) / 2 / ts_mean(High - Low, 5)"
+        ],
+        "thoughts": "Refined alphas use shorter windows (5 days) for faster adaptation to PEP's short-term moves, combining momentum, mean reversion, volume, and volatility factors. Key assumptions: current volatile regime where short-term signals are effective. Next refinements: 1) Add exponential decay to z-scores using EMA-based mean and std for smoother signals, 2) Incorporate volatility-regime filters with ATR thresholds, 3) Explore non-linear combinations or external macro indicators if available."
+    },
+    {
+        "alphas": [
+            "ts_zscore(Close - EMA_10, 3) * ts_zscore(Volume, 3)",
+            "ts_zscore(Momentum_3, 3) * ts_zscore(Volume, 3) / ts_std(Close, 3)",
+            "ts_zscore(RSI_14 - 50, 3) * ts_zscore(MACD - MACD_Signal, 3)",
+            "ts_zscore(BB_Upper - BB_Lower, 5) / ts_mean(High - Low, 5)",
+            "ts_zscore(OBV - ts_ema(OBV, 3), 3) / ts_std(Volume, 3)",
+            "ts_zscore((Close - Open) / (High - Low + 0.001), 3) * ts_zscore(Volume, 3)",
+            "ts_zscore(SMA_5 / SMA_20 - 1, 3) * ts_zscore(Volume, 3)",
+            "ts_zscore(MACD - MACD_Signal, 3) / ts_std(Close, 3)",
+            "ts_zscore(Close - ts_ema(Close, 3), 3) * ts_zscore(Volume - ts_ema(Volume, 3), 3)",
+            "(ts_zscore(Momentum_3, 3) + ts_zscore(RSI_14 - 50, 3)) / 2 / ts_mean(High - Low, 3)"
+        ],
+        "thoughts": "Refined alphas use shorter windows (3-5 days) for faster reaction to PEP's short-term moves, combining price, volume, momentum, and volatility factors with exponential smoothing for stability. Key assumptions: volatile regime where short-term signals are effective; next refinements: 1) Add volatility-regime filters using ATR thresholds, 2) Incorporate mean reversion via Bollinger Band position, 3) Explore non-linear combinations with interaction terms."
+    }
+]
